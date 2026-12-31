@@ -24,12 +24,22 @@ export default class ZoteroAnnotationsCount {
 		this.addItemUpdateObserver();
 	}
 
+	public loadWindow(win: Window) {
+		// Use Fluent for localization
+		// As mentioned in https://groups.google.com/g/zotero-dev/c/wirqnj_EQUQ/m/ud3k0SpMAAAJ
+		// As seen in https://github.com/zotero/make-it-red/blob/5a7ee1be2f147a327220c1e5a4129d6c6169999c/src-2.0/make-it-red.js#L33
+		// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+		win.MozXULElement.insertFTLIfNeeded("zotero-reading-list-addon.ftl");
+	}
+
 	public unload() {
 		this.removeAnnotationsCountColumn();
 		this.removePreferencesMenu();
 		this.removePreferenceUpdateObservers();
 		this.removeItemUpdateObserver();
 	}
+
+	public unloadWindow(win: Window) {}
 
 	initialiseDefaultPreferences() {
 		initialiseDefaultPref(
@@ -44,7 +54,7 @@ export default class ZoteroAnnotationsCount {
 
 	addAnnotationsCountColumn() {
 		this.annotationsCountColumnId = Zotero.ItemTreeManager.registerColumn({
-			dataKey: `${config.addonID.replaceAll("-", "_").replaceAll("@", "_at_").replaceAll(".", "_")}_${ANNOTATIONS_COUNT_COLUMN_ID}`,
+			dataKey: config.addonID,
 			iconPath: getPref(ANNOTATIONS_COUNT_COLUMN_FORMAT_SHOW_ICON_PREF)
 				? `chrome://${config.addonRef}/content/icons/favicon.png`
 				: undefined,
